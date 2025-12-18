@@ -1,0 +1,99 @@
+java -jar C:/Users/PC/Documents/hadoop_project1kafka-producer-app-jar-with-dependencies.jar  
+Hello-Kafka
+
+docker cp "C:\Users\PC\Documents\hadoop_project1\kafka-producer-app-jar-with-dependencies.jar" hadoop-master:/shared_volume/Kafka
+
+docker cp "C:\BigdataLabs\lab4\target\kafka-producer-app-jar-with-dependencies.jar" hadoop-master:/shared_volume/Kafka/
+docker cp "C:\BigdataLabs\lab4\target\kafka-consumer-app-jar-with-dependencies.jar" hadoop-master:/shared_volume/Kafka/
+docker cp "C:\BigdataLabs\lab4\target\kafka-wordcountproducer-app-jar-with-dependencies.jar" hadoop-master:/shared_volume/Kafka/
+docker cp "C:\BigdataLabs\lab4\target\kafka-wordcountconsumer-app-jar-with-dependencies.jar" hadoop-master:/shared_volume/Kafka/
+java -jar /shared_volume/kafka/kafka-producer-app-jar-with-dependencies.jar Hello-Kafka
+java -jar /shared_volume/kafka/kafka-consumer-app-jar-with-dependencies.jar Hello-Kafka
+java -jar /shared_volume/kafka/kafka-wordcountconsumer-app-jar-with-dependencies.jar Hello-Kafka
+java -jar /shared_volume/kafka/kafka-wordcountproducer-app-jar-with-dependencies.jar Hello-Kafka
+props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest"); lire depuis le debut
+
+modification 
+echo "plugin.path=/usr/local/kafka/libs/" >> $KAFKA_HOME/config/connect-standalone.properties
+cat <<EOF > $KAFKA_HOME/config/connect-file-source.properties
+name=local-file-source
+connector.class=FileStreamSource
+tasks.max=1
+file=/tmp/test-source.txt
+topic=connect-topic
+EOF
+
+ls -l $KAFKA_HOME/config/connect-file-*.properties
+Créer connect-file-source.properties
+Créer connect-file-sink.properties
+
+Création du topic 
+kafka-topics.sh --create \
+--topic connect-topic \
+--bootstrap-server localhost:9092 \
+--partitions 1 \
+--replication-factor 1
+
+echo "Bonjour Kafka" > /tmp/test-source.txt
+echo "Bienvenue dans le monde du streaming" >> /tmp/test-source.txt
+Lancer le pipeline
+ $KAFKA_HOME/bin/connect-standalone.sh \
+$KAFKA_HOME/config/connect-standalone.properties \
+$KAFKA_HOME/config/connect-file-source.properties \
+$KAFKA_HOME/config/connect-file-sink.properties
+ le fichier wordcountapp
+puis le jar avec mvn clean package
+
+docker cp "C:\BigdataLabs\lab4\target\kafka-wordcount-app-jar-with-dependencies.jar" hadoop-master:/shared_volume/Kafka/ 
+creation du topic
+kafka-topics.sh --create --topic input-topic --bootstrap-server localhost:9092
+kafka-topics.sh --create --topic output-topic --bootstrap-server localhost:9092
+
+6...…
+cd $KAFKA_HOME/config
+
+cp server.properties server-one.properties
+cp server.properties server-two.properties
+
+cat > server-one.properties <<EOF
+broker.id=1
+listeners=PLAINTEXT://localhost:9093
+log.dirs=/tmp/kafka-logs-1
+
+zookeeper.connect=localhost:2181
+EOF
+
+cat > server-two.properties <<EOF
+broker.id=2
+listeners=PLAINTEXT://localhost:9094
+log.dirs=/tmp/kafka-logs-2
+
+zookeeper.connect=localhost:2181
+EOF
+ 
+premier broker 
+$KAFKA_HOME/bin/kafka-server-start.sh \
+$KAFKA_HOME/config/server-one.properties
+
+deuxieme broker 
+$KAFKA_HOME/bin/kafka-server-start.sh \
+$KAFKA_HOME/config/server-two.properties
+
+creation du topic word count 
+$KAFKA_HOME/bin/kafka-topics.sh \
+--create \
+--topic WordCount-Topic \
+--bootstrap-server localhost:9092 \
+--replication-factor 2 \
+--partitions 1
+
+vérification
+$KAFKA_HOME/bin/kafka-topics.sh \
+--describe \
+--topic WordCount-Topic \
+--bootstrap-server localhost:9092
+git 
+ "MGTxlab"
+PS C:\BigdataLabs> git config --global user.email "traoremamadouditgaston@gmail.com"
+
+

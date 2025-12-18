@@ -1,0 +1,8 @@
+root@hadoop-master:~# hdfs dfs -rm -r /user/root/outputWC    
+root@hadoop-master:~# hadoop jar /shared_volume/WordCount.jar /user/root/input /user/root/outputWC
+root@hadoop-master:~# hdfs dfs -ls /user/root/outputWC
+root@hadoop-master:~# hdfs dfs -cat /user/root/outputWC/part-r-00000
+docker exec -it hadoop-master bash
+ ./start-hadoop.sh
+docker start hadoop-master hasdoop-slave1 hadoop-slave2
+ 
